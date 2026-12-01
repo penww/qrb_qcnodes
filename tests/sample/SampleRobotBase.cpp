@@ -195,8 +195,8 @@ private:
 
 QCStatus_e SampleRobotBase::MakeNodeConfig( SampleConfig_t &config, std::string &nodeConfig )
 {
-    std::string driverJson =
-            Get( config, "driver_config", R"({"port_name":"can0","robot_model":"ranger_mini_v3"})" );
+    std::string driverJson = Get( config, "driver_config",
+                                  R"({"port_name":"can0","robot_model":"ranger_mini_v3"})" );
     if ( ( false == driverJson.empty() ) && ( '@' == driverJson[0] ) )
     {
         std::ifstream in( driverJson.substr( 1 ) );
@@ -423,9 +423,9 @@ QCStatus_e SampleRobotBase::Init( std::string name, SampleConfig_t &config )
         // The topic of every output: the default, or what the configuration says, none if empty.
         // The slots are read back from the first frame, by the descriptor names.
         std::map<std::string, std::string> topics = {
-            { "odom", "/base/odom" },
-            { "tf", "/base/tf" },
-            { "battery_state", "/base/battery_state" },
+                { "odom", "/base/odom" },
+                { "tf", "/base/tf" },
+                { "battery_state", "/base/battery_state" },
         };
         for ( const std::string &extra : m_extraNames )
         {

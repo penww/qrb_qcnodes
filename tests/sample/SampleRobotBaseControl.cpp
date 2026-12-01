@@ -241,7 +241,7 @@ void SampleRobotBaseControl::ThreadMain()
 
     Cmd_t cmd = zero;
     Clock::time_point lastKey;
-    bool active = false;       // a key is held: its command is being sent
+    bool active = false;   // a key is held: its command is being sent
     bool stdinOpen = true;
     auto next = Clock::now();
 
@@ -252,7 +252,8 @@ void SampleRobotBaseControl::ThreadMain()
         if ( next > now )
         {
             waitMs = static_cast<int>(
-                    std::chrono::duration_cast<std::chrono::milliseconds>( next - now ).count() + 1 );
+                    std::chrono::duration_cast<std::chrono::milliseconds>( next - now ).count() +
+                    1 );
         }
         // A negative fd is ignored by poll(): after EOF, this just waits for the next tick.
         struct pollfd pfd = { stdinOpen ? STDIN_FILENO : -1, POLLIN, 0 };
@@ -321,9 +322,10 @@ QCStatus_e SampleRobotBaseControl::Start()
 
     if ( QC_STATUS_OK == ret )
     {
-        QC_INFO( "keyboard control on %s: i forward, , backward, j turn left, l turn right, "
-                 "k stop; hold a key to move, release to stop (linear %.2f m/s, angular %.2f rad/s)",
-                 m_topic.c_str(), m_linearSpeed, m_angularSpeed );
+        QC_INFO(
+                "keyboard control on %s: i forward, , backward, j turn left, l turn right, "
+                "k stop; hold a key to move, release to stop (linear %.2f m/s, angular %.2f rad/s)",
+                m_topic.c_str(), m_linearSpeed, m_angularSpeed );
         m_stop = false;
         m_thread = std::thread( &SampleRobotBaseControl::ThreadMain, this );
     }
@@ -346,7 +348,8 @@ QCStatus_e SampleRobotBaseControl::Stop()
     QCStatus_e ret = QC_STATUS_OK;
     if ( 0 != m_errors )
     {
-        QC_ERROR( "%llu velocity commands failed to publish", (unsigned long long) m_errors.load() );
+        QC_ERROR( "%llu velocity commands failed to publish",
+                  (unsigned long long) m_errors.load() );
         ret = QC_STATUS_FAIL;
     }
     return ret;
