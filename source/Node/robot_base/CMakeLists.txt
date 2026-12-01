@@ -35,8 +35,10 @@ install( FILES ${QRB_QCNODES_ROOT}/include/QC/Node/RobotBase.hpp
                ${QRB_QCNODES_ROOT}/include/QC/Node/RobotBaseDriver.hpp
          DESTINATION include/QC/Node )
 
-# Add the RobotBase sample to QCNodeSample so that `qcrun QCNodeSampleApp -t RobotBase`
-# runs it. QCNodeSample is defined later in the qcnode build (tests/sample).
+# Add the RobotBase samples to QCNodeSample so that `qcrun QCNodeSampleApp -t RobotBase` and
+# `-t RobotBaseControl` (keyboard teleoperation) run them. QCNodeSample is defined later in the
+# qcnode build (tests/sample).
 get_filename_component( QRB_ROBOT_BASE_SAMPLE ${QRB_QCNODES_ROOT}/tests/sample/SampleRobotBase.cpp ABSOLUTE )
+get_filename_component( QRB_ROBOT_BASE_CONTROL_SAMPLE ${QRB_QCNODES_ROOT}/tests/sample/SampleRobotBaseControl.cpp ABSOLUTE )
 cmake_language( EVAL CODE
-    "cmake_language( DEFER DIRECTORY ${CMAKE_SOURCE_DIR} CALL target_sources QCNodeSample PRIVATE ${QRB_ROBOT_BASE_SAMPLE} )" )
+    "cmake_language( DEFER DIRECTORY ${CMAKE_SOURCE_DIR} CALL target_sources QCNodeSample PRIVATE ${QRB_ROBOT_BASE_SAMPLE} ${QRB_ROBOT_BASE_CONTROL_SAMPLE} )" )
